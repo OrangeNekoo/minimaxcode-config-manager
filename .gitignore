@@ -1,0 +1,16 @@
+/docs/superpowers
+
+# 本地工作记录与生成中间文件
+/.mavis/
+/.icon-work/
+/minimaxcode-config-manager-icon*.jpg
+/minimaxcode-config-manager-icon*.request.json
+/minimaxcode-config-manager-*.zip
+
+# Python 缓存与本地备份
+__pycache__/
+*.py[cod]
+*.mcodebackup
+*.cmrollback
+.env
+.env.*
