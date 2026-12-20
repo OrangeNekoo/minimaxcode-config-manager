@@ -96,6 +96,7 @@ Never read or exported: plugins, scheduled tasks, chat history, memory, sessions
 ## Data & access
 
 - Reads: `<profile>/config.yaml`, `<profile>/mcp.json`, and `<profile>/AGENTS.md` of the active MiniMax Code profile, via the local Python helper.
+- How the profile is located: the helper derives the profile directory from the Host-injected data directory and package path (walking up to the nearest `.minimax*` directory), or from the `MINIMAX_DATA_DIR` / `MAVIS_DATA_DIR` environment variables. This relies on an unspecified on-disk layout and may need updating if that layout changes.
 - Writes: the same three files only after a confirmed import (atomic replace); the `.mcodebackup` file at the user-chosen path; the encrypted rollback vault and temporary files under the isolated Mini App `dataDir`.
 - Network hosts: none. The plugin makes no outbound requests. The Node runtime listens only on the loopback host and port assigned by the host to serve the page and its same-origin API.
 - Spawned processes: one local Python helper (`miniapp/node/bridge.py`) per runtime, started with `shell: false`, used for parsing, cryptography, and Tk native dialogs.

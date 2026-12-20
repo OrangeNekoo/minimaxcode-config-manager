@@ -96,6 +96,7 @@ flowchart TD
 ## 数据与访问
 
 - 读取：当前 MiniMax Code 档案的用户级 `<profile>/config.yaml`、`<profile>/mcp.json` 和 `<profile>/AGENTS.md`（由本机 Python 辅助进程执行）。
+- 配置档案定位方式：辅助进程根据宿主注入的数据目录和插件路径向上查找最近的 `.minimax*` 目录，或读取 `MINIMAX_DATA_DIR`、`MAVIS_DATA_DIR` 环境变量来确定当前档案；这依赖未公开约定的磁盘布局，布局变化时可能需要更新。
 - 写入：仅在用户确认导入后原子替换上述三个文件；在用户选择的路径写入 `.mcodebackup` 备份；在 Mini App 隔离的 `dataDir` 下保存加密回滚副本和临时文件。
 - 网络：无外部请求，不访问任何外部主机；Node 运行时只监听宿主分配的本地回环地址和端口，用于提供页面与同源 API。
 - 启动的进程：每个运行时启动一个本机 Python 辅助进程（`miniapp/node/bridge.py`，`shell: false`），用于解析、加解密和 Tk 原生对话框。

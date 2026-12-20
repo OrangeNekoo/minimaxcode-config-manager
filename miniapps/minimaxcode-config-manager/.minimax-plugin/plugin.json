@@ -6,7 +6,7 @@
   "description": "在本机选择、加密备份并预览恢复模型、用户 MCP 配置和个人规则。",
   "author": "OrangeNekoo",
   "icon": "icon.jpeg",
-  "category": "Tools",
+  "category": "Productivity",
   "exampleQueries": [
     "打开配置管理器，备份或恢复我的本机配置。"
   ],
