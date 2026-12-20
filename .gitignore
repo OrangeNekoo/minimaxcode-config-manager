@@ -14,3 +14,6 @@ __pycache__/
 *.cmrollback
 .env
 .env.*
+
+# 上架贡献用的社区仓库克隆（嵌套 Git 仓库，不提交）
+/mcode-contributions/MiniMax-Code-MiniApps/
