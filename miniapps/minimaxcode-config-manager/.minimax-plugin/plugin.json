@@ -5,7 +5,7 @@
   "version": "1.0.2",
   "description": "在本机选择、加密备份并预览恢复模型、用户 MCP 配置和个人规则。",
   "author": "OrangeNekoo",
-  "icon": "icon.png",
+  "icon": "icon.jpeg",
   "category": "Tools",
   "exampleQueries": [
     "打开配置管理器，备份或恢复我的本机配置。"
