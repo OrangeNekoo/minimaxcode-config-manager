@@ -91,7 +91,7 @@ flowchart TD
 ## 测试环境
 
 - Windows 11 x64；MiniMax Code 桌面端 3.1.26.252；Node.js v24.22.2；Python 3（Anaconda `normal` 环境），已安装 PyYAML、cryptography、tkinter。
-- 1.0.3 版本：19/19 项隔离单元测试通过（`python -I -B tests/test_core.py`），涵盖默认关闭写入、回滚门禁和开关持久化。使用合成配置档案在无头 Chromium 中验证了页面与页签切换：导出页列出 6 类 / 11 项并默认勾选非敏感项；导入页显示文件选择入口。
+- 1.0.4 版本：19/19 项隔离单元测试通过（`python -I -B tests/test_core.py`），涵盖默认关闭写入、回滚门禁和开关持久化。使用合成配置档案在无头 Chromium 中验证了页面与页签切换：导出页列出 6 类 / 11 项并默认勾选非敏感项；导入页显示文件选择入口。
 - 本次未验证：Tk 原生对话框、真实 MiniMax Code 桌面端窗口交互、macOS/Linux 上的加密导出导入往返，以及失败与回滚路径。
 
 ## 数据与访问

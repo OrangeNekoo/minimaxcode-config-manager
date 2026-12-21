@@ -91,7 +91,7 @@ Never read or exported: plugins, scheduled tasks, chat history, memory, sessions
 ## Tested environment
 
 - Windows 11 x64; MiniMax Code desktop 3.1.26.252; Node.js v24.22.2; Python 3 (Anaconda `normal` environment) with PyYAML, cryptography, and tkinter.
-- Version 1.0.3: 19/19 isolated unit tests pass (`python -I -B tests/test_core.py`), including default-off apply/rollback gates and preference persistence. The Client page and tab switching were exercised in headless Chromium against a synthetic profile: the export tab listed 6 categories / 11 items with non-sensitive items selected by default, and the import tab showed the file picker.
+- Version 1.0.4: 19/19 isolated unit tests pass (`python -I -B tests/test_core.py`), including default-off apply/rollback gates and preference persistence. The Client page and tab switching were exercised in headless Chromium against a synthetic profile: the export tab listed 6 categories / 11 items with non-sensitive items selected by default, and the import tab showed the file picker.
 - Not verified in this session: native Tk dialogs, real MiniMax Code Desktop window interaction, encrypted export/import round-trips on macOS and Linux, and failure/rollback paths.
 
 ## Data & access
