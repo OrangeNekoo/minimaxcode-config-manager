@@ -16,7 +16,7 @@ A Mini App for MiniMax Code that selects, encrypts, backs up, previews, and rest
 
 The directory `miniapps/minimaxcode-config-manager/` in this repository is a complete MiniMax Plugin package.
 
-1. Install it in MiniMax Code: open the plugin marketplace → Create → Mini App → Import from Git repository, enter this plugin directory link (`https://github.com/OrangeNekoo/minimaxcode-config-manager/tree/main/miniapps/minimaxcode-config-manager`), preview, and import. Alternatively copy the whole directory to `<dataDir>/plugins/minimaxcode-config-manager/`.
+1. Install it in MiniMax Code: open the plugin marketplace → Create → Mini App → Import from Git repository, enter this plugin directory link (`https://github.com/OrangeNekoo/MiniMax-Code-MiniApps/tree/add-minimaxcode-config-manager/plugins/orangenekoo/minimaxcode-config-manager`), preview, and import. Alternatively copy the whole directory to `<dataDir>/plugins/minimaxcode-config-manager/`.
 2. Make sure the plugin is enabled, then open the **MiniMax Code 配置管理器** Mini App page from the plugin.
 3. The page starts on the "导出配置" (Export) tab. Use the tabs at the top to switch between export and import.
 
@@ -68,9 +68,9 @@ Never read or exported: plugins, scheduled tasks, chat history, memory, sessions
 
 ### Import
 
-1. Switch to the **导入配置** (Import) tab and click **选择文件并预览** (Choose file and preview).
-2. Select a `.mcodebackup` file in the native dialog. Encrypted backups ask for the recovery key in a masked input; a wrong key or damaged file stops without changing anything.
-3. Review the preview: every item shows **新增** (new), **冲突** (conflict), **不变** (unchanged), or **不可用** (unavailable). Only new and conflicting items can be selected; conflicts are unchecked by default.
+1. Switch to the **导入配置** (Import) tab. **Allow changes to local configuration** is off by default. Turn it on only when you intend to restore; enabling opens a native confirmation dialog. When off, you can still select/decrypt and preview backups, but cannot apply items or roll back. Export is unaffected.
+2. With the switch on, click **选择文件并预览** (Choose file and preview), then select a `.mcodebackup` file in the native dialog. Encrypted backups ask for the recovery key in a masked input; a wrong key or damaged file stops without changing anything.
+3. Review the preview: each item shows **新增** (new), **冲突** (conflict), **不变** (unchanged), or **不可用** (unavailable). Only new and conflicting items can be selected; conflicts are unchecked by default.
 4. Click **应用配置** (Apply) and confirm. The backend re-checks the files for concurrent changes, keeps an encrypted local rollback copy while writing, replaces files atomically, and cleans up temporary material on success.
 5. Changes take effect in new conversations. Restored MCP servers stay disabled until you enable them in Settings.
 
@@ -79,6 +79,7 @@ Never read or exported: plugins, scheduled tasks, chat history, memory, sessions
 - Encrypted backups use AES-256-GCM with a fresh random 256-bit key and 96-bit nonce per export. `config.yaml` and `mcp.json` are validated against strict field whitelists, and the format header is authenticated as additional data.
 - Plain backups contain only whitelisted non-sensitive fields; hand-edited files that smuggle sensitive fields are rejected on import.
 - Recovery keys are shown and entered only in native system dialogs. They never enter the page, chat, logs, or the backup file.
+- Host configuration writes are disabled by default. The preference is stored in the Mini App private `context.dataDir/config-manager-preferences.json`; missing or malformed data means off. The Node `apply` route, Python commit function, and rollback function all enforce the gate. Turning it off also blocks recovery of a pending rollback.
 - The local rollback copy is encrypted with a key held by the current user credential service: Windows DPAPI, macOS Keychain, or Linux Secret Service via Python `keyring`. If the service is unavailable, writing is refused instead of falling back to plaintext.
 - Only restore backups from trusted sources. An imported `AGENTS.md` can change model behavior in later conversations.
 
@@ -90,14 +91,14 @@ Never read or exported: plugins, scheduled tasks, chat history, memory, sessions
 ## Tested environment
 
 - Windows 11 x64; MiniMax Code desktop 3.1.26.252; Node.js v24.22.2; Python 3 (Anaconda `normal` environment) with PyYAML, cryptography, and tkinter.
-- Version 1.0.2: 17/17 unit tests pass (`python -I -B tests/test_core.py`). The Client page and tab switching were exercised in headless Chromium against a synthetic profile: the export tab listed 6 categories / 11 items with non-sensitive items selected by default, and the import tab showed the file picker.
+- Version 1.0.3: 19/19 isolated unit tests pass (`python -I -B tests/test_core.py`), including default-off apply/rollback gates and preference persistence. The Client page and tab switching were exercised in headless Chromium against a synthetic profile: the export tab listed 6 categories / 11 items with non-sensitive items selected by default, and the import tab showed the file picker.
 - Not verified in this session: native Tk dialogs, real MiniMax Code Desktop window interaction, encrypted export/import round-trips on macOS and Linux, and failure/rollback paths.
 
 ## Data & access
 
 - Reads: `<profile>/config.yaml`, `<profile>/mcp.json`, and `<profile>/AGENTS.md` of the active MiniMax Code profile, via the local Python helper.
 - How the profile is located: the helper derives the profile directory from the Host-injected data directory and package path (walking up to the nearest `.minimax*` directory), or from the `MINIMAX_DATA_DIR` / `MAVIS_DATA_DIR` environment variables. This relies on an unspecified on-disk layout and may need updating if that layout changes.
-- Writes: the same three files only after a confirmed import (atomic replace); the `.mcodebackup` file at the user-chosen path; the encrypted rollback vault and temporary files under the isolated Mini App `dataDir`.
+- Writes: the same three files only when the separate preference is enabled and an individual import is confirmed (atomic replace); the `.mcodebackup` file at the user-chosen path; the encrypted rollback vault and the non-secret preference file under the isolated Mini App `dataDir`.
 - Network hosts: none. The plugin makes no outbound requests. The Node runtime listens only on the loopback host and port assigned by the host to serve the page and its same-origin API.
 - Spawned processes: one local Python helper (`miniapp/node/bridge.py`) per runtime, started with `shell: false`, used for parsing, cryptography, and Tk native dialogs.
 - Agent turns: none. Conversations read: none. Host tools called: none. Connector apps: none. Microphone, camera, notifications: none. Host navigation read: none.
