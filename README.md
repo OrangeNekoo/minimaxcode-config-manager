@@ -99,7 +99,7 @@ Never read or exported: plugins, scheduled tasks, chat history, memory, sessions
 ## Tested environment
 
 - Windows 11 x64; MiniMax Code desktop 3.1.26.252; Node.js v24.22.2.
-- Version 1.1.0: 8 isolated Node test groups pass (`node --test tests/test_core.mjs`), and a local preview service was exercised in the browser for export, key dialog, import preview, write confirmation, apply, and three-language switching.
+- Version 1.1.1: 9 isolated Node test groups pass (`node --test tests/test_core.mjs`), and a local preview service was exercised in the browser for export, key dialog, import preview, write confirmation, apply, and three-language switching.
 - Not verified in this session: language coupling with `window.miniapp.host.ui` inside the real MiniMax Code window, and platform credential services and export/import round-trips on macOS/Linux.
 
 ## Data & access
