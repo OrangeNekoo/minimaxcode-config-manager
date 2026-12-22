@@ -1,6 +1,5 @@
 'use strict';
 
-var node_process = require('process');
 var directives = require('../doc/directives.js');
 var Document = require('../doc/Document.js');
 var errors = require('../errors.js');
@@ -75,7 +74,6 @@ class Composer {
     }
     decorate(doc, afterDoc) {
         const { comment, afterEmptyLine } = parsePrelude(this.prelude);
-        //console.log({ dc: doc.comment, prelude, comment })
         if (comment) {
             const dc = doc.contents;
             if (afterDoc) {
@@ -136,8 +134,6 @@ class Composer {
     }
     /** Advance the composer by one CST token. */
     *next(token) {
-        if (node_process.env.LOG_STREAM)
-            console.dir(token, { depth: null });
         switch (token.type) {
             case 'directive':
                 this.directives.add(token.source, (offset, message, warning) => {

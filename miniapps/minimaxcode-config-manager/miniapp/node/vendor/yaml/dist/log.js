@@ -4,7 +4,7 @@ var node_process = require('process');
 
 function debug(logLevel, ...messages) {
     if (logLevel === 'debug')
-        console.log(...messages);
+        console.error(...messages);
 }
 function warn(logLevel, warning) {
     if (logLevel === 'debug' || logLevel === 'warn') {
