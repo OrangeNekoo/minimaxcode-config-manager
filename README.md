@@ -14,9 +14,16 @@ A Mini App for MiniMax Code that selects, encrypts, backs up, previews, and rest
 
 ## Install and open
 
-The directory `miniapps/minimaxcode-config-manager/` in this repository is a complete MiniMax Plugin package; the same package is also published in the official community repository.
+The directory `miniapps/minimaxcode-config-manager/` in this repository is a complete MiniMax Plugin package; the same package is also published in the community repository and can be installed by Git import from there.
 
-1. Install it in MiniMax Code: open the plugin marketplace → Create → Mini App → Import from Git repository, enter the community plugin directory link (`https://github.com/MiniMax-AI/MiniMax-Code-MiniApps/tree/main/plugins/orangenekoo/minimaxcode-config-manager`), preview, and import. Alternatively copy the whole directory to `<dataDir>/plugins/minimaxcode-config-manager/`.
+> **Why this repository's link cannot be imported**: MiniMax Code's GitHub import resolves the repository commit from GitHub and accepts only SHA-1 repositories (40-character commit hashes). This repository was created with the SHA-256 Git object format (64-character commit hashes). GitHub cannot convert a SHA-256 repository to SHA-1, so the importer rejects this repository's `tree/main/...` link with `GitHub Plugin cannot be imported`. Use one of the SHA-1 import addresses below instead.
+
+**Correct import addresses** (the plugin subdirectory, not the repository root):
+
+- Official community repository: `https://github.com/MiniMax-AI/MiniMax-Code-MiniApps/tree/main/plugins/orangenekoo/minimaxcode-config-manager`
+- Personal community repository: `https://github.com/OrangeNekoo/MiniMax-Code-MiniApps/tree/main/plugins/orangenekoo/minimaxcode-config-manager`
+
+1. Install it in MiniMax Code: open the plugin marketplace → Create → Mini App → Import from Git repository, enter one of the community plugin directory links above, preview, and import. Alternatively copy the whole directory to `<dataDir>/plugins/minimaxcode-config-manager/`.
 2. Make sure the plugin is enabled, then open the **MiniMax Code 配置管理器** Mini App page from the plugin.
 3. The page starts on the "导出配置" (Export) tab. Use the tabs at the top to switch between export and import.
 4. The language selector at the top right defaults to **Follow app**: a Simplified Chinese app shows Simplified Chinese, an English app shows English, and future Traditional Chinese language codes are recognized. You can also switch manually between 简体中文, 繁體中文, and English.

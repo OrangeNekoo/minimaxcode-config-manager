@@ -14,9 +14,16 @@ MiniMax Code 的 Mini App，用于在本机选择、加密备份、预览并恢�
 
 ## 安装与打开
 
-本仓库的 `miniapps/minimaxcode-config-manager/` 目录就是完整的 MiniMax Plugin 包；同一插件包也已发布在官方社区仓库。
+本仓库的 `miniapps/minimaxcode-config-manager/` 目录就是完整的 MiniMax Plugin 包；同一插件包也已发布在社区仓库，可通过其中的地址导入。
 
-1. 在 MiniMax Code 中安装：打开插件市场 →「创建」→「轻应用」→「从 Git 仓库导入」，填入社区仓库插件目录链接（`https://github.com/MiniMax-AI/MiniMax-Code-MiniApps/tree/main/plugins/orangenekoo/minimaxcode-config-manager`），预览后导入；也可以把整个目录复制到 `<dataDir>/plugins/minimaxcode-config-manager/`。
+> **为什么本仓库的链接无法导入**：MiniMax Code 的 GitHub 导入会向 GitHub 解析仓库提交，并且只接受 SHA-1 仓库（40 位提交哈希）。本仓库创建时使用了 SHA-256 Git 对象格式（提交哈希为 64 位）。GitHub 不支持把 SHA-256 仓库转换为 SHA-1，因此导入器会拒绝本仓库的 `tree/main/...` 链接，并显示 `GitHub Plugin cannot be imported`。请改用下面这些 SHA-1 仓库的导入地址。
+
+**正确的导入地址**（请填插件子目录，不要填整个仓库根目录）：
+
+- 官方社区仓库：`https://github.com/MiniMax-AI/MiniMax-Code-MiniApps/tree/main/plugins/orangenekoo/minimaxcode-config-manager`
+- 个人社区仓库：`https://github.com/OrangeNekoo/MiniMax-Code-MiniApps/tree/main/plugins/orangenekoo/minimaxcode-config-manager`
+
+1. 在 MiniMax Code 中安装：打开插件市场 →「创建」→「轻应用」→「从 Git 仓库导入」，填入上面的社区仓库插件目录链接，预览后导入；也可以把整个目录复制到 `<dataDir>/plugins/minimaxcode-config-manager/`。
 2. 确认插件已启用，然后在插件中打开「MiniMax Code 配置管理器」Mini App 页面。
 3. 页面默认进入「导出配置」页签，可通过顶部页签在导出与导入之间切换。
 4. 右上角语言选择默认「跟随应用」：简体中文界面显示简体中文，英文界面显示 English，并兼容未来的繁体中文语言代码；也可手动切换为简体中文、繁體中文或 English。
