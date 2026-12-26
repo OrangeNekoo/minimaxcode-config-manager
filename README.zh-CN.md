@@ -99,7 +99,7 @@ flowchart TD
 ## 测试环境
 
 - Windows 11 x64；MiniMax Code 桌面端 3.1.26.252；Node.js v24.22.2。
-- 1.1.1 版本：9 组 Node 隔离测试通过（`node --test tests/test_core.mjs`），并已在本地预览服务下通过浏览器验证导出、密钥弹窗、导入预览、写入确认、应用写入与三语切换。
+- 1.1.2 版本：9 组 Node 隔离测试通过（`node --test tests/test_core.mjs`），并已在本地预览服务下通过浏览器验证导出、密钥弹窗、导入预览、写入确认、应用写入与三语切换。
 - 本次未验证：真实 MiniMax Code 桌面端窗口内与 `window.miniapp.host.ui` 的语言联动、macOS/Linux 上的系统凭据服务与加密导出导入往返。
 
 ## 数据与访问
